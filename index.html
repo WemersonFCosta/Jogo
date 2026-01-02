@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Exploradores">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌟</text></svg>">
+    <title>Exploradores do Conhecimento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="intro" class="phase">
+            <h1>🌟 Exploradores do Conhecimento 🌟</h1>
+            <p class="subtitle">Uma aventura com Lumo</p>
+            <div class="question">
+                <p>Olá, explorador! 👋</p>
+                <p>Eu sou o Lumo, e preciso da sua ajuda! As páginas mágicas do meu livro se perderam pelo Reino das Ideias.</p>
+                <p>Você está pronto para me ajudar a recuperá-las? Cada página tem um desafio especial!</p>
+            </div>
+            <button onclick="startGame()">🚀 Começar Aventura!</button>
+        </div>
+
+        <div id="phase1" class="phase hidden">
+            <div class="score">⭐ Pontos: <span id="score">0</span></div>
+            <div class="phase-title">Fase 1: O Enigma da Porta Brilhante 🚪</div>
+            <div class="question">
+                <p>Lumo encontrou uma porta mágica com três símbolos. Leia o enigma e escolha o símbolo correto:</p>
+                <p style="font-style: italic; margin-top: 15px;">
+                    "Na noite, eu me escondo.<br>
+                    No dia, eu sou forte.<br>
+                    Quando a luz vai embora, eu descanso."
+                </p>
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer(1, 'sol')">☀️ Sol</button>
+                <button class="option-btn" onclick="checkAnswer(1, 'lua')">🌙 Lua</button>
+                <button class="option-btn" onclick="checkAnswer(1, 'estrela')">⭐ Estrela</button>
+            </div>
+        </div>
+
+        <div id="phase2" class="phase hidden">
+            <div class="score">⭐ Pontos: <span id="score2">0</span></div>
+            <div class="phase-title">Fase 2: O Caminho das Palavras 📝</div>
+            <div class="question">
+                <p>Escolha 5 palavras que pertencem ao grupo "NATUREZA". Toque nas palavras para selecioná-las!</p>
+            </div>
+            <div class="word-list" id="wordList"></div>
+            <button onclick="checkWords()">✅ Verificar Respostas</button>
+        </div>
+
+        <div id="phase3" class="phase hidden">
+            <div class="score">⭐ Pontos: <span id="score3">0</span></div>
+            <div class="phase-title">Fase 3: O Desafio da Memória 🧠</div>
+            <div class="question">
+                <p id="memoryInstructions">Memorize estes símbolos! Você tem 10 segundos...</p>
+            </div>
+            <div class="memory-grid" id="memoryGrid"></div>
+            <div id="memoryInput" class="hidden">
+                <p>Agora escreva os símbolos que você lembra (separe por vírgula):</p>
+                <input type="text" id="memoryAnswer" placeholder="Ex: 🌟, 🎈, 🐱">
+                <button onclick="checkMemory()">✅ Verificar</button>
+            </div>
+        </div>
+
+        <div id="phase4" class="phase hidden">
+            <div class="score">⭐ Pontos: <span id="score4">0</span></div>
+            <div class="phase-title">Fase 4: O Labirinto da Estratégia 🗺️</div>
+            <div class="question">
+                <p>Lumo está no início do labirinto (🟢). Ajude-o a chegar na página mágica (📄)!</p>
+                <p>Escolha o caminho correto:</p>
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer(4, 'direita')">➡️ Direita → Cima → Direita</button>
+                <button class="option-btn" onclick="checkAnswer(4, 'cima')">⬆️ Cima → Direita → Baixo</button>
+                <button class="option-btn" onclick="checkAnswer(4, 'baixo')">⬇️ Baixo → Direita → Cima</button>
+            </div>
+        </div>
+
+        <div id="phase5" class="phase hidden">
+            <div class="score">⭐ Pontos: <span id="score5">0</span></div>
+            <div class="phase-title">Fase 5: Criação da Página Final ✨</div>
+            <div class="question">
+                <p>A última página só aparece quando você criar uma história mágica!</p>
+                <p>Sua história precisa ter:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Um personagem</li>
+                    <li>Um objeto mágico</li>
+                    <li>Um desafio</li>
+                    <li>Uma solução criativa</li>
+                </ul>
+            </div>
+            <textarea id="storyText" placeholder="Era uma vez..."></textarea>
+            <button onclick="finishGame()">🎉 Finalizar Aventura!</button>
+        </div>
+
+        <div id="certificate" class="phase hidden">
+            <div class="certificate">
+                <h2>🏆 PARABÉNS! 🏆</h2>
+                <p style="font-size: 1.3em; margin: 20px 0;">Você completou todas as fases!</p>
+                <div class="score" style="color: white; font-size: 2em;">
+                    Pontuação Final: <span id="finalScore">0</span>
+                </div>
+                <p style="margin-top: 20px; font-size: 1.2em;">
+                    🌟 Certificado de<br>
+                    <strong style="font-size: 1.3em;">GUARDIÃO DO REINO DAS IDEIAS</strong>
+                </p>
+                <p style="margin-top: 20px;">Lumo agradece sua ajuda! 💜</p>
+                <button onclick="location.reload()" style="margin-top: 20px;">🔄 Jogar Novamente</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('App pronto para funcionar offline!'))
+                .catch(err => console.log('Erro ao registrar:', err));
+        }
+    </script>
+</body>
+</html>
